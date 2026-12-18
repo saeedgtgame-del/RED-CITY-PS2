@@ -1,4 +1,3 @@
-
 name: Build RED CITY PS2
 
 on:
@@ -15,7 +14,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Build PS2 game
+      - name: Build PS2 game and diagnostic ELF
         run: |
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/src" \
@@ -23,21 +22,29 @@ jobs:
             ps2dev/ps2dev:latest \
             sh -c "apk add --no-cache make && make clean && make && cp RED_CITY.ELF RED_CITY_GAME.ELF && make clean && make EE_BIN=RED_CITY_RENDER_TEST.ELF EE_OBJS='src/main_render_test.o src/nexon_engine.o'"
 
-      - name: Find build output
-        if: always()
+      - name: Package bootable PS2 ISO
         run: |
-          echo "Files in project:"
-          find . -type f | head -100
-          echo "ELF files:"
-          find . -type f -iname "*.elf" -print
+          sudo apt-get update
+          sudo apt-get install -y genisoimage
+          mkdir -p iso_root
+          cp RED_CITY_GAME.ELF iso_root/RED_CITY.ELF
+          cp SYSTEM.CNF iso_root/SYSTEM.CNF
+          genisoimage -o RED_CITY.iso \
+            -V REDCITY \
+            -sysid PLAYSTATION \
+            -publisher "NEXON GAMES" \
+            -application "RED CITY PS2" \
+            -iso-level 1 -l -r iso_root
+          test -s RED_CITY.iso
+          ls -lh RED_CITY_GAME.ELF RED_CITY.iso
 
-      - name: Upload possible ELF
-        if: always()
+      - name: Upload game build
         uses: actions/upload-artifact@v4
         with:
-          name: RED-CITY-BUILD-OUTPUT
+          name: RED-CITY-PS2-OPL
           path: |
-            **/*.elf
-            **/*.ELF
-          if-no-files-found: warn
-          
+            RED_CITY_GAME.ELF
+            RED_CITY_RENDER_TEST.ELF
+            RED_CITY.iso
+            SYSTEM.CNF
+          if-no-files-found: error

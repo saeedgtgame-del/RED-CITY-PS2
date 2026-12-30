@@ -1095,7 +1095,7 @@ static void render(void) {
     q=drawText(q,pxp+14,py+125,1,"JACK: CALL ME",225,230,235);
     q=drawText(q,pxp+14,py+160,1,"ALEX: WE NEED TO TALK",225,230,235);
     q=drawText(q,pxp+14,py+195,1,"NEW CITY MESSAGE",150,210,185);
-    q=drawText(q,pxp+12,py+278,1,"O BACK",175,190,205);
+    q=drawText(q,pxp+12,py+240,1,"O BACK",175,190,205);
   } else {
     q=drawText(q,pxp+14,py+80,2,"SETTINGS",245,225,170);
     q=drawText(q,pxp+14,py+125,1,"SOUND - GAME DEFAULT",225,230,235);

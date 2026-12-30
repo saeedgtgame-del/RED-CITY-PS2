@@ -15,7 +15,7 @@ Use the generated ISO with OPL or install it to a compatible USB device using th
 
 ## Current prototype
 
-The codebase contains an early low-poly 3D city scene, player movement, one drivable vehicle, traffic/NPC entities, a time-of-day cycle, weather effects, HUD/map/phone prototypes, and a five-stage opening mission path.
+The codebase contains an early low-poly 3D city scene, player movement, one drivable Samand-inspired sedan, traffic/NPC entities, a time-of-day cycle, weather effects, HUD/map/phone prototypes, and a five-stage opening mission path. Traffic vehicles now use distinct Iranian-road silhouettes inspired by Samand, Peugeot 206, Pride, Zamyad pickup and a police sedan, with different body proportions and extra exterior details. These are original low-poly approximations, not licensed manufacturer models.
 
 ## Planned gameplay work
 

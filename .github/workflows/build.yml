@@ -33,7 +33,7 @@ jobs:
             -V REDCITY \
             -sysid PLAYSTATION \
             -publisher "NEXON GAMES" \
-            -application "RED CITY PS2" \
+            -A "RED CITY PS2" \
             -iso-level 1 -l -r iso_root
           test -s RED_CITY.iso
           ls -lh RED_CITY_GAME.ELF RED_CITY.iso

@@ -771,8 +771,32 @@ static void render(void) {
  for(i=0;i<5;i++) {
   NX_Entity *v=&nxScene.entities[nxTraffic[i]];
   VECTOR vp={v->transform.position.x,-5.0f,v->transform.position.z,1},vr={0,0,0,1};
-  vp[1]=-10.1f;
-  q=drawCube(q,viewScreen,vp,vr,4.0f,1.8f,7.0f,i==4?225:((i&1)?175:35),i==4?230:((i&1)?35:95),i==4?235:((i&1)?35:165),tmp,xyz,rgbaq,&prim,&base);
+  /* Five distinct Iranian-road silhouettes: Samand, 206, Pride, pickup and patrol sedan. */
+  {
+   static const float bodyW[5]={4.0f,3.55f,3.45f,4.15f,4.0f};
+   static const float bodyL[5]={7.0f,6.1f,6.0f,8.0f,7.0f};
+   static const float roofW[5]={3.0f,2.85f,2.75f,3.45f,3.0f};
+   static const float roofH[5]={1.0f,1.0f,0.92f,1.25f,1.0f};
+   static const float roofL[5]={3.8f,3.25f,3.15f,4.2f,3.8f};
+   static const int bodyR[5]={35,35,175,35,225};
+   static const int bodyG[5]={95,125,35,105,230};
+   static const int bodyB[5]={165,185,45,65,235};
+   int model=i;
+   vp[1]=-10.1f;
+   q=drawCube(q,viewScreen,vp,vr,bodyW[model],1.8f,bodyL[model],bodyR[model],bodyG[model],bodyB[model],tmp,xyz,rgbaq,&prim,&base);
+   /* Raised cabin proportions separate the hatchback and pickup from sedans. */
+   vp[1]=-7.9f;
+   q=drawCube(q,viewScreen,vp,vr,roofW[model],roofH[model],roofL[model],85,145,175,tmp,xyz,rgbaq,&prim,&base);
+   if(model==3) {
+    VECTOR bed={v->transform.position.x,-8.25f,v->transform.position.z+5.25f,1};
+    q=drawCube(q,viewScreen,bed,vr,3.7f,0.28f,2.35f,65,70,76,tmp,xyz,rgbaq,&prim,&base);
+    bed[1]=-7.5f; q=drawCube(q,viewScreen,bed,vr,3.7f,0.18f,0.18f,125,130,135,tmp,xyz,rgbaq,&prim,&base);
+   }
+   if(model==1 || model==2) {
+    VECTOR hatch={v->transform.position.x,-7.75f,v->transform.position.z+2.55f,1};
+    q=drawCube(q,viewScreen,hatch,vr,roofW[model],0.5f,0.35f,75,125,150,tmp,xyz,rgbaq,&prim,&base);
+   }
+  }
   if(i==4) {
    VECTOR stripe={v->transform.position.x,-9.0f,v->transform.position.z,1};
    q=drawCube(q,viewScreen,stripe,vr,4.08f,0.45f,2.0f,25,55,95,tmp,xyz,rgbaq,&prim,&base);
@@ -897,9 +921,18 @@ static void render(void) {
  if(inCar) {
   NX_Entity *car=&nxScene.entities[playerVehicle];
   VECTOR cp={car->transform.position.x,-5.0f,car->transform.position.z,1},cr={0,carHeading,0,1};
+  /* Sophia's starter car is a Samand-inspired Iranian family sedan. */
   cp[1]=-10.1f;
-  q=drawCube(q,viewScreen,cp,cr,4.8f,1.7f,8.0f,155,28,42,tmp,xyz,rgbaq,&prim,&base);
-  cp[1]=-7.9f; q=drawCube(q,viewScreen,cp,cr,3.5f,1.25f,3.8f,55,115,145,tmp,xyz,rgbaq,&prim,&base);
+  q=drawCube(q,viewScreen,cp,cr,4.65f,1.7f,7.65f,155,28,42,tmp,xyz,rgbaq,&prim,&base);
+  cp[1]=-7.9f; q=drawCube(q,viewScreen,cp,cr,3.25f,1.25f,3.75f,55,115,145,tmp,xyz,rgbaq,&prim,&base);
+  /* Bonnet, trunk and lower side skirts create a less box-like sedan profile. */
+  { VECTOR panel={car->transform.position.x,-9.25f,car->transform.position.z-5.8f,1};
+    q=drawCube(q,viewScreen,panel,cr,3.95f,0.35f,1.65f,145,25,38,tmp,xyz,rgbaq,&prim,&base);
+    panel[2]=car->transform.position.z+5.8f;
+    q=drawCube(q,viewScreen,panel,cr,3.95f,0.38f,1.45f,145,25,38,tmp,xyz,rgbaq,&prim,&base);
+    panel[1]=-10.95f; panel[2]=car->transform.position.z;
+    q=drawCube(q,viewScreen,panel,cr,4.72f,0.22f,5.1f,65,24,32,tmp,xyz,rgbaq,&prim,&base);
+  }
   { VECTOR d={car->transform.position.x,-6.6f,car->transform.position.z,1};
     q=drawCube(q,viewScreen,d,cr,2.8f,0.35f,3.1f,45,65,78,tmp,xyz,rgbaq,&prim,&base);
     d[1]=-8.0f; d[2]=car->transform.position.z-4.0f;
